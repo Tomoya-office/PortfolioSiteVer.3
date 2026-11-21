@@ -42,13 +42,15 @@ export default function ArtworkPage({ id }: Props) {
             <br />
             Web Site
           </h1>
-          <Image
-            src={artwork.mainImage}
-            alt={artwork.mainImageAlt}
-            className={styles.HeaderPhoto}
-            width={1240}
-            height={640}
-          />
+          <div className={styles.HeaderPhotoPosition}>
+            <Image
+              src={artwork.mainImage}
+              alt={artwork.mainImageAlt}
+              className={styles.HeaderPhoto}
+              width={980}
+              height={640}
+            />
+          </div>
           <div className={styles.CheckTheArtworkPosition}>
             <Image
               src="/ArtWorksPhotos/CheckTheArtwork.svg"

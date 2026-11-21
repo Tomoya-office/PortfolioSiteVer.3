@@ -32,15 +32,17 @@
   color: #fff;
 }
 
-.HeaderPhoto {
-  object-position: center top;
-  object-fit: cover;
-  border-radius: 30px;
-  max-width: 980px;
-  max-height: 680px;
-  height: 100%;
+.HeaderPhotoPosition {
   width: 100%;
+  max-width: 980px;
   margin: 100px auto 0;
+}
+
+.HeaderPhoto {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 30px;
 }
 
 .CheckTheArtworkPosition {
