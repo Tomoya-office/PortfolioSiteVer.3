@@ -37,30 +37,33 @@ export default function ArtworkPage({ id }: Props) {
       <div className={styles.ArtWorkBody}>
         <header className={styles.Header}>
           <NavMenu menus={NavMenuData} />
-          <h1 className={clsx(styles.Meaning, galada.className)}>
-            Original
-            <br />
-            Web Site
-          </h1>
+
           <div className={styles.HeaderPhotoPosition}>
-            <Image
-              src={artwork.mainImage}
-              alt={artwork.mainImageAlt}
-              className={styles.HeaderPhoto}
-              width={980}
-              height={640}
-            />
+            <div className={styles.HeaderPhotoFrame}>
+              <h1 className={clsx(styles.Meaning, galada.className)}>
+                Original
+                <br />
+                Web Site
+              </h1>
+              <Image
+                src={artwork.mainImage}
+                alt={artwork.mainImageAlt}
+                className={styles.HeaderPhoto}
+                width={1240}
+                height={640}
+              />
+            </div>
+            <div className={styles.CheckTheArtworkPosition}>
+              <Image
+                src="/ArtWorksPhotos/CheckTheArtwork.svg"
+                alt="CheckTheArtwork"
+                className={styles.CheckTheArtworkAround}
+                width={250}
+                height={250}
+              />
+            </div>
+            <ScrollDown />
           </div>
-          <div className={styles.CheckTheArtworkPosition}>
-            <Image
-              src="/ArtWorksPhotos/CheckTheArtwork.svg"
-              alt="CheckTheArtwork"
-              className={styles.CheckTheArtworkAround}
-              width={250}
-              height={250}
-            />
-          </div>
-          <ScrollDown />
         </header>
 
         <section id="Information" className={styles.InformationSection}>

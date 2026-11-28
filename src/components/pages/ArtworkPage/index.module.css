@@ -21,8 +21,10 @@
 
 .Meaning {
   position: absolute;
-  top: 80px;
-  left: 30px;
+  top: -55px;
+  left: -55px;
+  z-index: 1;
+
   width: fit-content;
   font-size: 48px;
   line-height: 60px;
@@ -35,20 +37,27 @@
 .HeaderPhotoPosition {
   width: 100%;
   max-width: 980px;
-  margin: 100px auto 0;
+  padding: 65px 0 0 0;
+  margin: 0 auto;
+}
+
+.HeaderPhotoFrame {
+  position: relative;
 }
 
 .HeaderPhoto {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1240 / 640;
+  object-fit: cover;
   border-radius: 30px;
 }
 
 .CheckTheArtworkPosition {
   position: absolute;
-  top: 620px;
-  right: 0;
+  right: 80px;
+  bottom: -120px;
   animation: rotateCircle 20s linear infinite;
 }
 

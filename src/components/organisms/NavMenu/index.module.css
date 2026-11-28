@@ -1,4 +1,9 @@
 .Navigation {
+  --dur: 500ms;
+  /* 畳む・広げる基本の長さ */
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
   position: fixed;
   display: flex;
   right: 0;
@@ -6,18 +11,198 @@
   padding: 25px 30px;
   border-radius: 0 0 0 30px;
   background-color: #EFEFEFee;
-
   box-sizing: border-box;
-  border: solid 1px #333;
+  border: solid #333;
+  border-width: 0 0 1px 1px;
   z-index: 999;
+}
+
+/* ---------- 横並びメニュー ---------- */
+
+/* 幅を 1fr ⇄ 0fr で動かす(auto幅をアニメーションさせるgridの定番) */
+.Collapsible {
+  display: grid;
+  grid-template-columns: 1fr;
+  transition: grid-template-columns var(--dur) var(--ease);
+}
+
+.Collapsed .Collapsible {
+  grid-template-columns: 0fr;
+  transition-delay: 100ms;
+}
+
+/* はみ出した分を切り取る窓。右揃えなので左から順に飲み込まれる */
+.Clip {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: hidden;
+  transition: visibility 0s;
+}
+
+.Collapsed .Clip {
+  visibility: hidden;
+  /* 畳んだ後はTabキーで選択されないように */
+  transition-delay: calc(var(--dur) + 100ms);
 }
 
 .UnorderedList {
   display: flex;
+  flex: none;
+  /* 親が狭くなっても縮まず、はみ出た分を.Clipが切る */
   gap: 30px;
+  margin-right: 30px;
   font-size: 24px;
   font-weight: bold;
   list-style: none;
-  justify-content: flex-end;
-  margin-right: 30px;
+  white-space: nowrap;
+  /* 広がる時:少し遅れて右から戻ってくる */
+  transition:
+    opacity 400ms ease-out 150ms,
+    translate 500ms var(--ease-out) 150ms;
+}
+
+.Collapsed .UnorderedList {
+  opacity: 0;
+  translate: 48px 0;
+  /* ハンバーガー側(右)へ寄せながら消す */
+  transition:
+    opacity 300ms ease-in,
+    translate 350ms ease-in;
+}
+
+/* ---------- ハンバーガー ---------- */
+
+.Hamburger {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 0;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  visibility: hidden;
+  opacity: 0;
+  scale: 0.4;
+  rotate: -90deg;
+  transform-origin: 16px 50%;
+  /* 線の中心を軸にする処理 */
+  transition:
+    width var(--dur) var(--ease),
+    opacity 150ms ease-in,
+    scale 150ms ease-in,
+    rotate 150ms ease-in,
+    visibility 0s linear 150ms;
+}
+
+.Collapsed .Hamburger {
+  width: 32px;
+  visibility: visible;
+  opacity: 1;
+  scale: 1;
+  rotate: 0deg;
+  transition:
+    width var(--dur) var(--ease) 100ms,
+    opacity 300ms ease-out 300ms,
+    scale 400ms cubic-bezier(0.34, 1.56, 0.64, 1) 300ms,
+    rotate 400ms var(--ease-out) 300ms,
+    visibility 0s;
+}
+
+.Hamburger:focus-visible {
+  outline: 2px solid #333;
+  outline-offset: 6px;
+}
+
+.Bar {
+  position: absolute;
+  left: 0;
+  width: 32px;
+  height: 3px;
+  border-radius: 2px;
+  background: #333;
+  transition:
+    translate 250ms var(--ease),
+    rotate 250ms var(--ease),
+    opacity 150ms;
+}
+
+.Bar:nth-child(1) {
+  top: 3px;
+}
+
+.Bar:nth-child(2) {
+  top: 12.5px;
+}
+
+.Bar:nth-child(3) {
+  top: 22px;
+}
+
+/* 開いている時は×に変形 */
+.Open .Bar:nth-child(1) {
+  translate: 0 9.5px;
+  rotate: 45deg;
+}
+
+.Open .Bar:nth-child(2) {
+  opacity: 0;
+}
+
+.Open .Bar:nth-child(3) {
+  translate: 0 -9.5px;
+  rotate: -45deg;
+}
+
+/* ---------- ドロップダウン ---------- */
+.Dropdown {
+  position: absolute;
+  /* top: calc(100% + 8px); */
+  top: 0px;
+  right: 0;
+  border-width: 1px 0 1px 1px;
+  height: 100vh;
+  width: 100vw;
+  /* min-width: 240px; */
+  padding: 24px 30px;
+  /* border: solid 1px #333; */
+  border-radius: 0 0 0 0;
+  background-color: #EFEFEFee;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 -12px;
+  transition:
+    opacity 250ms ease,
+    translate 250ms var(--ease-out),
+    visibility 0s linear 250ms;
+}
+
+.Open .Dropdown {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0s;
+}
+
+.DropdownList {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  height: 100%;
+  gap: 20px;
+  font-size: 24px;
+  font-weight: bold;
+  list-style: none;
+}
+
+/* 動きを減らす設定のユーザーには、ほぼ瞬時に切り替える */
+@media (prefers-reduced-motion: reduce) {
+
+  .Navigation,
+  .Navigation * {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 }
