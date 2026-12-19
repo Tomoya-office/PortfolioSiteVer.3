@@ -3,7 +3,7 @@
 import Image from "next/image";
 import styles from "./index.module.css";
 import clsx from "clsx";
-import { Noto_Sans_JP, Dangrek, Mochiy_Pop_One } from "next/font/google";
+import { Dangrek } from "next/font/google";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 

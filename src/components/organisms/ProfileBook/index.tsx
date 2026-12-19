@@ -1,12 +1,23 @@
 import styles from "./index.module.css";
 import HTMLFlipBook from "react-pageflip";
 import clsx from "clsx";
-import { useRef, useState, type ComponentRef } from "react";
+import { useRef, useState, useEffect, type ComponentRef } from "react";
 import Image from "next/image";
+import { Dangrek, Galada } from "next/font/google";
+
+const dangrek = Dangrek({
+  subsets: ["latin"],
+  weight: ["400"],
+});
+
+const galada = Galada({
+  subsets: ["latin"],
+  weight: ["400"],
+});
 
 export default function ProfileBook() {
   const [currentPage, setCurrentPage] = useState(0);
-  const lastPage = 5;
+  const lastPage = 7;
   const bookRef = useRef<ComponentRef<typeof HTMLFlipBook>>(null);
 
   const openBook = async () => {
@@ -16,28 +27,28 @@ export default function ProfileBook() {
     const pageFlip = book.pageFlip();
     pageFlip.flipNext();
 
-    await new Promise<void>((resolve) => {
-      setTimeout(resolve, 2600);
-    });
+    // await new Promise<void>((resolve) => {
+    //   setTimeout(resolve, 2600);
+    // });
 
     // 続きのページをパラパラめくる
-    for (let i = 0; i < 2; i++) {
-      pageFlip.flipNext();
+    // for (let i = 0; i < 2; i++) {
+    //   pageFlip.flipNext();
 
-      await new Promise<void>((resolve) => {
-        setTimeout(resolve, 1600);
-      });
-    }
+    //   await new Promise<void>((resolve) => {
+    //     setTimeout(resolve, 1600);
+    //   });
+    // }
   };
   return (
     <div
       className={clsx(
         styles.BookPosition,
         currentPage === 0 && styles.BookClosedFront,
-        currentPage === 5 && styles.BookClosedBack,
+        currentPage === 7 && styles.BookClosedBack,
       )}
     >
-      <div className={styles.BookThickness}></div>
+      {/* <div className={styles.BookThickness}></div> */}
       <HTMLFlipBook
         className="book"
         style={{}}
@@ -71,7 +82,11 @@ export default function ProfileBook() {
           onClick={openBook}
         >
           <span className={styles.BookSolid}></span>
-          <h3 className={styles.BookTitle}>井草朋也</h3>
+          <h3 className={clsx(styles.BookTitle, galada.className)}>
+            Igusa
+            <br />
+            Tomoya
+          </h3>
         </div>
 
         {/* 中身 */}
@@ -106,7 +121,7 @@ export default function ProfileBook() {
               <br />
               万に通じるようなクリエイターを
               <br />
-              目指します。 子供の頃から誰かの
+              目指します。子供の頃から誰かの
               <br />
               役に立つことが好きで誰かの夢を背中から推せるようにとwebデザイナーを目指していました。
               今もデザインをすることは好きですが、それだけでは理想を叶えられない。
