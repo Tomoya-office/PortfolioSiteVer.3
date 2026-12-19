@@ -100,6 +100,24 @@ export default function ArtworkPage({ id }: Props) {
           </div>
 
           <div className={styles.InformationContent}>
+            <h2 className={styles.Headline}>Works</h2>
+            <div className={styles.Description}>
+              {artwork.works.map((item, index) => (
+                <p key={index}>{item}</p>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.InformationContent}>
+            <h2 className={styles.Headline}>Tool</h2>
+            <div className={styles.Description}>
+              {artwork.tool.map((item, index) => (
+                <p key={index}>{item}</p>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.InformationContent}>
             <h2 className={styles.Headline}>Episode</h2>
             <div className={styles.Description}>
               {artwork.episode.map((item, index) => (

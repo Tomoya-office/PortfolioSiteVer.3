@@ -27,7 +27,7 @@
 .LeftDescriptionList {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 5px;
 }
 
 .RightDescriptionList {
@@ -39,10 +39,84 @@
 .EachItem {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0px;
   list-style: none;
 }
 
-.EachItem:first-child{
-  margin-bottom: 40px;
+.EachItem:first-child {
+  margin-bottom: 10px;
+}
+
+.WebPortfolioPhoto {
+  height: 100%;
+  width: auto;
+  max-width: 400px;
+  max-height: 330px;
+}
+
+@keyframes TvOff {
+  0% {
+    transform: scale(1, 1);
+    filter: brightness(1);
+    opacity: 1;
+  }
+  60% {
+    /* 上下から潰れて一本の線になる */
+    transform: scale(1, 0.005);
+    filter: brightness(3);
+    opacity: 1;
+  }
+  100% {
+    /* 線が横に縮んで、ぷつんと消える */
+    transform: scale(0, 0.005);
+    filter: brightness(5);
+    opacity: 0;
+  }
+}
+
+/* 開く：電源ONは逆再生（不要なら削除可） */
+@keyframes TvOn {
+  0% {
+    transform: scale(0, 0.005);
+    filter: brightness(5);
+    opacity: 0;
+  }
+  40% {
+    transform: scale(1, 0.005);
+    filter: brightness(3);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1, 1);
+    filter: brightness(1);
+    opacity: 1;
+  }
+}
+
+@keyframes OverlayFadeOut {
+  to {
+    background: rgb(0 0 0 / 0%);
+  }
+}
+
+.Closing {
+  animation: TvOff 0.5s cubic-bezier(0.4, 0, 1, 1) forwards;
+  overflow: hidden
+}
+
+.Opening {
+  animation: TvOn 0.5s ease-out;
+}
+
+.OverlayClosing {
+  animation: OverlayFadeOut 0.5s forwards;
+}
+
+/* 動きを減らす設定のユーザー向け */
+@media (prefers-reduced-motion: reduce) {
+  .Closing,
+  .Opening,
+  .OverlayClosing {
+    animation-duration: 0.01s;
+  }
 }

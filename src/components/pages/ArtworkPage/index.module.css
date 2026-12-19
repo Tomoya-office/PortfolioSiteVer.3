@@ -78,7 +78,7 @@
   width: fit-content;
   display: flex;
   margin: 100px auto 100px;
-  gap: 60px;
+  gap: 30px;
   text-align: left;
   flex-direction: column;
 }

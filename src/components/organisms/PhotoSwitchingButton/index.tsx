@@ -37,6 +37,7 @@ export default function PhotoSwitchingButton({ categories }: Props) {
               }
               aria-label={category.label}
               aria-pressed={selectedCategoryId === category.id}
+              data-tooltip={category.label}
             >
               <Image
                 src={category.icon}
